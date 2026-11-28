@@ -1,23 +1,46 @@
 import React from 'react'
 import ProductCard from './ProductCard'
 
-// Sample product data (for display purposes only)
-export const sampleProducts = [
-  { id: 1, name: 'Apple', price: '$1.00', category: 'Fruits', inStock: true },
-  { id: 2, name: 'Milk', price: '$2.50', category: 'Dairy', inStock: false }
-]
 
-const ProductList = () => {
+const CATEGORIES = ["All", "Dairy", "Produce", "Bakery"];
+
+export default function ProductList({
+  products,
+  category,
+  setCategory,
+  onAddToCart,
+}) {
+  const filtered =
+    category === "All"
+      ? products
+      : products.filter((p) => p.category === category);
+
   return (
-    <div>
-      <h2>Available Products</h2>
+    <section>
+      <div className="filter-row">
+      <label htmlFor="category">Category: </label>
+      <select
+        id="category"
+        value={category}
+        onChange={(e) => setCategory(e.target.value)}
+      >
+        {CATEGORIES.map((cat) => (
+          <option key={cat} value={cat}>
+            {cat}
+          </option>
+        ))}
+      </select></div>
 
-      {/* TODO: Filter sample data using selected category */}
-      {sampleProducts.map((product) => (
-        <ProductCard key={product.id} product={product} />
-      ))}
-    </div>
-  )
+      <h2>Products</h2>
+      <div className="product-grid">
+        {filtered.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            onAddToCart={onAddToCart}
+          />
+        ))}
+      </div>
+    </section>
+  );
 }
-
-export default ProductList
